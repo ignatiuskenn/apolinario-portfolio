@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.reveal.reveal-visible {
+    animation: revealIn 0.6s ease-out forwards;
+}
+
+@keyframes revealIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}   
+
+.chat-reveal-icon {
+    opacity: 0;
+    transform: translateY(16px) scale(0.8);
+}
+
+.chat-reveal-icon.reveal-visible {
+    animation: revealIn 0.5s ease-out forwards;
+}
+
+.chat-reveal-nudge {
+    opacity: 0;
+    transform-origin: right center;
+    transform: translateX(24px) scale(0.5);
+}
+
+.chat-reveal-nudge.reveal-visible {
+    animation: nudgeIn 0.45s ease-out forwards;
+}
+
+@keyframes nudgeIn {
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
