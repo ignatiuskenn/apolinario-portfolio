@@ -42,8 +42,8 @@ class ChatbotController extends Controller
 
         TECH STACK:
         Frontend: HTML, CSS, Tailwind CSS, JavaScript, React
-        Backend / Frameworks: Laravel, PHP, MySQL, Node.js, Next.js
-        Version Control / Software Tools: Git, GitHub, VS Code, Infinity Free, Render, Vercel
+        Backend / Frameworks: PHP, C/Arduino, MySQL, PostgreSQL, Laravel, Node.js, Next.js
+        Version Control / Software Tools: Git, GitHub, VS Code, Arduino IDE, Infinity Free, Render, Vercel
         AI Tools: Claude, ChatGPT, Gemini
 
         CERTIFICATIONS:
