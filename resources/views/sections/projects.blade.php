@@ -28,19 +28,27 @@
 @endphp
 
 <x-card id="projects" title="Projects" class="reveal lg:col-span-3">
+    <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">Tap a project title to open it.</p>
+
     <div class="grid gap-6 md:grid-cols-2">
         @foreach ($projects as $project)
             <div class="rounded-lg border border-slate-200 p-5 transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg dark:border-slate-700 dark:hover:border-slate-600">
 
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <a href="{{ $project['link'] }}" target="_blank" rel="noopener"
-                       class="text-base font-semibold text-slate-900 underline decoration-transparent transition hover:decoration-slate-900 dark:text-white dark:hover:decoration-white">
+                       class="inline-flex items-start gap-1.5 text-base font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900 dark:text-white dark:decoration-slate-600 dark:hover:decoration-white">
                         {{ $project['title'] }}
+                        <svg class="mt-1 h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H7.5A2.25 2.25 0 0 0 5.25 8.25v8.25A2.25 2.25 0 0 0 7.5 18.75h8.25A2.25 2.25 0 0 0 18 16.5v-3" />
+                        </svg>
                     </a>
 
                     @if ($project['video'])
                         <a href="{{ $project['video'] }}" target="_blank" rel="noopener"
-                           class="shrink-0 text-xs font-medium text-slate-500 underline decoration-transparent transition hover:text-slate-700 hover:decoration-slate-700 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:decoration-slate-200">
+                           class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-700 hover:decoration-slate-700 dark:text-slate-400 dark:decoration-slate-600 dark:hover:text-slate-200 dark:hover:decoration-slate-200">
+                            <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
                             Watch Video
                         </a>
                     @endif

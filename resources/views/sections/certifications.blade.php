@@ -11,18 +11,24 @@
 @endphp
 
 <x-card id="certifications" title="Certifications" class="reveal lg:col-span-2">
+    <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">Tap a certification to view the certificate.</p>
+
     <ul class="space-y-4">
         @foreach ($certifications as $cert)
             <li class="flex items-start gap-3">
                 <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
-                <div>
+                <div class="min-w-0 flex-1">
                     <button type="button"
-                        class="open-cert-modal text-left text-sm font-medium text-slate-900 underline decoration-transparent transition hover:decoration-slate-900 dark:text-white dark:hover:decoration-white"
+                        class="open-cert-modal flex w-full items-start justify-between gap-3 text-left text-sm font-medium text-slate-900 dark:text-white"
                         data-image="{{ asset($cert['image']) }}"
                         data-title="{{ $cert['title'] }}">
-                        {{ $cert['title'] }}
+                        <span class="underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900 dark:decoration-slate-600 dark:hover:decoration-white">{{ $cert['title'] }}</span>
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" />
+                        </svg>
                     </button>
                     <p class="text-sm text-slate-500 dark:text-slate-400">{{ $cert['issuer'] }}</p>
                 </div>
