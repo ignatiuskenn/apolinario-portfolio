@@ -2,7 +2,7 @@
     $techStack = [
         'Frontend' => ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React',],
         'Backend / Frameworks' => ['PHP', 'C (Arduino)', 'MySQL', 'PostgreSQL', 'Laravel', 'Node.js', 'Next.js', ],
-        'Version Control / Software Tools' => ['Git', 'GitHub', 'VS Code', 'Arduino IDE', 'Infinity Free', 'Render', 'Vercel', ],
+        'Version Control / Software Tools' => ['Git', 'GitHub', 'VS Code', 'Arduino IDE', 'Docker', 'Infinity Free', 'Render', 'Vercel', ],
         'AI Tools' => ['Claude', 'ChatGPT', 'Gemini'],
     ];
 @endphp

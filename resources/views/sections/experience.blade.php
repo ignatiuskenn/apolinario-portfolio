@@ -11,7 +11,7 @@
                 'Designed and implemented web development, database management and order processing features.',
                 'Applied programming and problem-solving skills to real-world business requirements.',
             ],
-            'tags'    => ['Laravel', 'PHP', 'PostgreSQL', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Git', 'Github'],
+            'tags'    => ['Laravel', 'PHP', 'PostgreSQL', 'MySQL', 'Docker', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Git', 'Github'],
         ],
     ];
 @endphp
