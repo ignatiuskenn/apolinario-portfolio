@@ -1,248 +1,371 @@
 import './bootstrap';
 
-// Reveal sections top to bottom on page load
-window.addEventListener('load', () => {
-    const sections = document.querySelectorAll('.reveal');
-    const step = 120;
+document.addEventListener('DOMContentLoaded', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    sections.forEach((el, index) => {
-        el.style.animationDelay = `${index * step}ms`;
-        requestAnimationFrame(() => el.classList.add('reveal-visible'));
-    });
-
-    // Chat icon joins the same cascade, right after the last section.
-    // The nudge follows shortly after the icon, so it looks like it pops out of it.
-    const chatIcon = document.getElementById('chat-toggle');
-    const chatNudge = document.getElementById('chat-nudge');
-
-    const iconDelay = sections.length * step;
-    const nudgeDelay = iconDelay + 10;
-
-    if (chatIcon) {
-        setTimeout(() => chatIcon.classList.add('reveal-visible'), iconDelay);
+    // 1. Purposeful scroll reveal (MOTION 2)
+    const revealEls = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('reveal-visible'));
+    } else {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
     }
 
-    if (chatNudge) {
-        setTimeout(() => chatNudge.classList.add('reveal-visible'), nudgeDelay);
+    // 2. Active sidebar section spy
+    const sidebarLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+    const sections = sidebarLinks
+        .map((link) => document.getElementById(link.dataset.navLink))
+        .filter(Boolean);
+
+    function setActiveNav(id) {
+        sidebarLinks.forEach((link) => {
+            const isActive = link.dataset.navLink === id;
+            link.classList.toggle('font-medium', isActive);
+            link.classList.toggle('text-[var(--ink)]', isActive);
+            link.classList.toggle('bg-[var(--surface)]', isActive);
+            link.classList.toggle('text-[var(--ink-muted)]', !isActive);
+            link.setAttribute('aria-current', isActive ? 'true' : 'false');
+            const arrow = link.querySelector('.nav-arrow');
+            if (arrow) {
+                arrow.classList.toggle('opacity-100', isActive);
+                arrow.classList.toggle('opacity-0', !isActive);
+            }
+        });
     }
-});
 
-document.addEventListener('DOMContentLoaded', () => {
-    const button = document.getElementById('menu-button');
-    const menu = document.getElementById('mobile-menu');
+    if (sections.length > 0 && 'IntersectionObserver' in window) {
+        setActiveNav(sections[0].id);
+        const navObserver = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((e) => e.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (visible[0]) {
+                    setActiveNav(visible[0].target.id);
+                }
+            },
+            { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.4, 0.7] }
+        );
+        sections.forEach((sec) => navObserver.observe(sec));
+    }
 
-    if (!button || !menu) return;
+    // 3. Three-way theme toggle (system / light / dark)
+    const themeButtons = document.querySelectorAll('[data-theme-set]');
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    button.addEventListener('click', () => menu.classList.toggle('hidden'));
+    function applyTheme(pref, animate = false) {
+        const root = document.documentElement;
+        if (animate && !prefersReducedMotion) {
+            root.classList.add('theme-transition');
+            window.setTimeout(() => root.classList.remove('theme-transition'), 300);
+        }
 
-    menu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => menu.classList.add('hidden'));
+        const useDark = pref === 'dark' || (pref === 'system' && mediaQuery.matches);
+        root.classList.toggle('dark', useDark);
+        root.dataset.themePref = pref;
+        localStorage.setItem('theme', pref);
+
+        themeButtons.forEach((btn) => {
+            const selected = btn.dataset.themeSet === pref;
+            btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            btn.classList.toggle('bg-[var(--bg)]', selected);
+            btn.classList.toggle('text-[var(--ink)]', selected);
+            btn.classList.toggle('shadow-xs', selected);
+            btn.classList.toggle('text-[var(--ink-muted)]', !selected);
+        });
+    }
+
+    const initialTheme = localStorage.getItem('theme') || 'system';
+    applyTheme(initialTheme, false);
+
+    themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet, true));
     });
-});
 
-// Certificate modal
-document.addEventListener('DOMContentLoaded', () => {
-    const modal = document.getElementById('cert-modal');
-    const modalImage = document.getElementById('cert-modal-image');
-    const closeBtn = document.getElementById('close-cert-modal');
-    const triggers = document.querySelectorAll('.open-cert-modal');
+    mediaQuery.addEventListener('change', () => {
+        if ((localStorage.getItem('theme') || 'system') === 'system') {
+            applyTheme('system', false);
+        }
+    });
 
-    if (!modal || !modalImage || !closeBtn || triggers.length === 0) return;
+    // 4. Mobile slide-over navigation drawer
+    const menuBtn = document.getElementById('menu-button');
+    const drawer = document.getElementById('mobile-drawer');
+    const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const drawerClose = document.getElementById('mobile-drawer-close');
 
-    const open = (imageSrc, title) => {
-        modalImage.src = imageSrc;
-        modalImage.alt = title;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+    function openDrawer() {
+        if (!drawer || !menuBtn) return;
+        drawer.classList.remove('hidden');
+        menuBtn.setAttribute('aria-expanded', 'true');
         document.body.classList.add('overflow-hidden');
-    };
+        drawerClose?.focus();
+    }
 
-    const close = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+    function closeDrawer(restoreFocus = true) {
+        if (!drawer || !menuBtn || drawer.classList.contains('hidden')) return;
+        drawer.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('overflow-hidden');
-        modalImage.src = ''; // stop loading/showing the old image while hidden
-    };
+        if (restoreFocus) menuBtn.focus();
+    }
 
-    triggers.forEach((btn) => {
-        btn.addEventListener('click', () => open(btn.dataset.image, btn.dataset.title));
+    menuBtn?.addEventListener('click', openDrawer);
+    drawerClose?.addEventListener('click', () => closeDrawer(true));
+    drawerBackdrop?.addEventListener('click', () => closeDrawer(true));
+    drawer?.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => closeDrawer(false));
     });
 
-    closeBtn.addEventListener('click', close);
+    // 5. Project category filter
+    const filterButtons = document.querySelectorAll('[data-project-filter]');
+    const projectCards = document.querySelectorAll('[data-project-card]');
 
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) close();
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.projectFilter;
+            filterButtons.forEach((b) => {
+                const active = b === btn;
+                b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                b.classList.toggle('border-[var(--ink)]', active);
+                b.classList.toggle('bg-[var(--ink)]', active);
+                b.classList.toggle('text-[var(--bg)]', active);
+                b.classList.toggle('border-[var(--border)]', !active);
+                b.classList.toggle('bg-[var(--surface)]', !active);
+                b.classList.toggle('text-[var(--ink-muted)]', !active);
+            });
+
+            projectCards.forEach((card) => {
+                const match = target === 'all' || card.dataset.category === target;
+                card.classList.toggle('hidden', !match);
+            });
+        });
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') close();
-    });
-});
+    // 6. Certificate preview modal
+    const certModal = document.getElementById('cert-modal');
+    const certModalImg = document.getElementById('cert-modal-image');
+    const certModalTitle = document.getElementById('cert-modal-title');
+    const closeCertBtn = document.getElementById('close-cert-modal');
+    let lastCertTrigger = null;
 
-// Full setup modal
-document.addEventListener('DOMContentLoaded', () => {
-    const openBtn = document.getElementById('open-setup-modal');
-    const closeBtn = document.getElementById('close-setup-modal');
-    const modal = document.getElementById('setup-modal');
-
-    if (!openBtn || !closeBtn || !modal) return;
-
-    const open = () => {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+    function openCertModal(trigger) {
+        if (!certModal || !certModalImg) return;
+        lastCertTrigger = trigger;
+        certModalImg.src = trigger.dataset.image;
+        certModalImg.alt = trigger.dataset.title;
+        if (certModalTitle) certModalTitle.textContent = trigger.dataset.title;
+        certModal.classList.remove('hidden');
+        certModal.classList.add('flex');
         document.body.classList.add('overflow-hidden');
-    };
+        closeCertBtn?.focus();
+    }
 
-    const close = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+    function closeCertModal() {
+        if (!certModal || certModal.classList.contains('hidden')) return;
+        certModal.classList.add('hidden');
+        certModal.classList.remove('flex');
         document.body.classList.remove('overflow-hidden');
-    };
+        if (certModalImg) certModalImg.src = '';
+        lastCertTrigger?.focus();
+    }
 
-    openBtn.addEventListener('click', open);
-    closeBtn.addEventListener('click', close);
-
-    // click outside the image closes it
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) close();
+    document.querySelectorAll('.open-cert-modal').forEach((btn) => {
+        btn.addEventListener('click', () => openCertModal(btn));
+    });
+    closeCertBtn?.addEventListener('click', closeCertModal);
+    certModal?.addEventListener('click', (e) => {
+        if (e.target === certModal) closeCertModal();
     });
 
-    // Esc key closes it
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') close();
-    });
-});
+    // 7. Full desk setup modal
+    const setupModal = document.getElementById('setup-modal');
+    const openSetupBtn = document.getElementById('open-setup-modal');
+    const closeSetupBtn = document.getElementById('close-setup-modal');
 
-// Chatbot widget
-document.addEventListener('DOMContentLoaded', () => {
-    const toggleBtn = document.getElementById('chat-toggle');
-    const minimizeBtn = document.getElementById('chat-minimize');
-    const closeBtn = document.getElementById('chat-close');
-    const chatWindow = document.getElementById('chat-window');
+    function openSetupModal() {
+        if (!setupModal) return;
+        setupModal.classList.remove('hidden');
+        setupModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        closeSetupBtn?.focus();
+    }
+
+    function closeSetupModal() {
+        if (!setupModal || setupModal.classList.contains('hidden')) return;
+        setupModal.classList.add('hidden');
+        setupModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        openSetupBtn?.focus();
+    }
+
+    openSetupBtn?.addEventListener('click', openSetupModal);
+    closeSetupBtn?.addEventListener('click', closeSetupModal);
+    setupModal?.addEventListener('click', (e) => {
+        if (e.target === setupModal) closeSetupModal();
+    });
+
+    // 8. Gallery reel pause/play control (R-39)
+    const galleryToggle = document.getElementById('gallery-toggle');
+    const galleryTrack = document.getElementById('gallery-track');
+    galleryToggle?.addEventListener('click', () => {
+        const paused = galleryTrack?.classList.toggle('is-paused');
+        galleryToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        galleryToggle.textContent = paused ? 'Resume reel' : 'Pause reel';
+    });
+
+    // 9. Ask anything (Alt + K) modal & Gemini chat
+    const askModal = document.getElementById('ask-modal');
+    const askCloseBtn = document.getElementById('ask-modal-close');
+    const askTriggers = document.querySelectorAll('[data-open-ask]');
     const messagesEl = document.getElementById('chat-messages');
     const form = document.getElementById('chat-form');
     const input = document.getElementById('chat-input');
-
-    if (!toggleBtn || !chatWindow || !form || !input) return;
-
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-    let history = []; // { role: 'user' | 'model', text: string }
+    const submitBtn = document.getElementById('chat-submit');
+    const starters = document.getElementById('chat-starters');
+    let lastAskTrigger = null;
+    let history = [];
     let isSending = false;
 
     function formatTime() {
         return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
-    function openChat() {
-        chatWindow.classList.remove('hidden');
-        chatWindow.classList.add('flex');
-        toggleBtn.classList.add('hidden');
-        document.getElementById('chat-nudge')?.classList.add('hidden');
-        input.focus();
-    }
-
-    function closeChat() {
-        chatWindow.classList.add('hidden');
-        chatWindow.classList.remove('flex');
-        toggleBtn.classList.remove('hidden');
-    }
-
-    toggleBtn.addEventListener('click', openChat);
-    minimizeBtn.addEventListener('click', closeChat);
-    closeBtn.addEventListener('click', closeChat);
-
-    // Fill in the timestamp on the initial greeting message
     document.querySelectorAll('.chat-timestamp').forEach((el) => {
         el.textContent = formatTime();
     });
 
-    function addMessage(text, role) {
-        const wrapper = document.createElement('div');
+    function openAskModal(trigger = null) {
+        if (!askModal) return;
+        closeDrawer(false);
+        lastAskTrigger = trigger || document.activeElement;
+        askModal.classList.remove('hidden');
+        askModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        input?.focus();
+    }
 
+    function closeAskModal() {
+        if (!askModal || askModal.classList.contains('hidden')) return;
+        askModal.classList.add('hidden');
+        askModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        if (lastAskTrigger instanceof HTMLElement) lastAskTrigger.focus();
+    }
+
+    askTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => openAskModal(btn));
+    });
+    askCloseBtn?.addEventListener('click', closeAskModal);
+    askModal?.addEventListener('click', (e) => {
+        if (e.target === askModal) closeAskModal();
+    });
+
+    // Global keyboard shortcuts: Alt+K opens Ask anything, Escape closes active dialog
+    document.addEventListener('keydown', (e) => {
+        if (e.altKey && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (askModal?.classList.contains('hidden')) {
+                openAskModal();
+            } else {
+                closeAskModal();
+            }
+            return;
+        }
+
+        if (e.key === 'Escape') {
+            closeAskModal();
+            closeCertModal();
+            closeSetupModal();
+            closeDrawer(true);
+        }
+    });
+
+    function addMessage(text, role, isError = false) {
+        if (!messagesEl) return;
+        const wrapper = document.createElement('div');
         const bubble = document.createElement('div');
         const timestamp = document.createElement('p');
         timestamp.textContent = formatTime();
 
         if (role === 'user') {
             wrapper.className = 'flex justify-end';
-
             const inner = document.createElement('div');
-            bubble.className = 'max-w-[13rem] w-fit ml-auto rounded-2xl rounded-tr-sm bg-slate-900 px-3 py-2 text-sm text-white shadow-sm';
+            bubble.className = 'ml-auto w-fit max-w-[20rem] rounded-xl rounded-tr-xs bg-[var(--ink)] px-3.5 py-2.5 text-sm text-[var(--bg)]';
             bubble.textContent = text;
-            timestamp.className = 'mt-1 text-right text-[11px] text-slate-400 dark:text-slate-500';
-
+            timestamp.className = 'mt-1 text-right font-mono text-[10px] text-[var(--ink-muted)]';
             inner.appendChild(bubble);
             inner.appendChild(timestamp);
             wrapper.appendChild(inner);
-
         } else {
-            wrapper.className = 'flex items-start gap-2';
-
+            wrapper.className = 'flex items-start gap-2.5';
             const avatar = document.createElement('img');
-            avatar.src = window.chatbotAssets.profilePhoto;
+            avatar.src = window.chatbotAssets?.profilePhoto || '';
             avatar.alt = 'Kenn';
-            avatar.className = 'mt-1 h-6 w-6 shrink-0 rounded-full object-cover';
+            avatar.width = 24;
+            avatar.height = 24;
+            avatar.className = 'mt-1 h-6 w-6 shrink-0 rounded-full border border-[var(--border)] object-cover';
 
             const inner = document.createElement('div');
+            inner.className = 'min-w-0';
             const name = document.createElement('p');
-            name.className = 'text-xs font-medium text-slate-500 dark:text-slate-400';
-            name.textContent = 'Kenn Ignatius Apolinario';
+            name.className = 'font-mono text-[11px] text-[var(--ink-muted)]';
+            name.textContent = isError ? 'Notice' : 'Kenn';
 
-            bubble.className = 'mt-1 max-w-[13rem] rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-sm text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200';
+            bubble.className = isError
+                ? 'mt-1 max-w-[24rem] rounded-xl rounded-tl-xs border border-red-500/40 bg-[var(--bg)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)]'
+                : 'mt-1 max-w-[24rem] rounded-xl rounded-tl-xs border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)]';
             bubble.textContent = text;
-            timestamp.className = 'mt-1 text-[11px] text-slate-400 dark:text-slate-500';
+            timestamp.className = 'mt-1 font-mono text-[10px] text-[var(--ink-muted)]';
 
             inner.appendChild(name);
             inner.appendChild(bubble);
             inner.appendChild(timestamp);
-
             wrapper.appendChild(avatar);
             wrapper.appendChild(inner);
         }
 
         messagesEl.appendChild(wrapper);
         messagesEl.scrollTop = messagesEl.scrollHeight;
-        return wrapper;
     }
 
-    function addTypingIndicator() {
+    function addThinkingIndicator() {
+        if (!messagesEl) return;
         const wrapper = document.createElement('div');
         wrapper.id = 'typing-indicator';
-        wrapper.className = 'flex items-start gap-2';
-
-        const avatar = document.createElement('img');
-        avatar.src = window.chatbotAssets.profilePhoto;
-        avatar.alt = 'Kenn';
-        avatar.className = 'mt-1 h-6 w-6 shrink-0 rounded-full object-cover';
-
-        const bubble = document.createElement('div');
-        bubble.className = 'mt-5 flex items-center gap-1 rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm dark:bg-slate-800';
-        bubble.innerHTML = `
-            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]"></span>
-            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.15s]"></span>
-            <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"></span>`;
-
-        wrapper.appendChild(avatar);
-        wrapper.appendChild(bubble);
-
+        wrapper.className = 'flex items-center gap-2.5 pl-8 font-mono text-xs text-[var(--ink-muted)]';
+        wrapper.textContent = 'Thinking...';
         messagesEl.appendChild(wrapper);
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function removeTypingIndicator() {
+    function removeThinkingIndicator() {
         document.getElementById('typing-indicator')?.remove();
     }
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    async function sendPrompt(message) {
+        const trimmed = message.trim();
+        if (!trimmed || isSending) return;
 
-        const message = input.value.trim();
-        if (!message || isSending) return;
-
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
         isSending = true;
-        input.value = '';
-        addMessage(message, 'user');
-        addTypingIndicator();
+        if (submitBtn) submitBtn.disabled = true;
+        if (input) input.value = '';
+        starters?.classList.add('hidden');
+
+        addMessage(trimmed, 'user');
+        addThinkingIndicator();
 
         try {
             const response = await fetch('/chat', {
@@ -252,50 +375,35 @@ document.addEventListener('DOMContentLoaded', () => {
                     'X-CSRF-TOKEN': csrfToken,
                     'Accept': 'application/json',
                 },
-                body: JSON.stringify({ message, history }),
+                body: JSON.stringify({ message: trimmed, history }),
             });
 
             const data = await response.json();
-            removeTypingIndicator();
+            removeThinkingIndicator();
 
             if (!response.ok) {
-                addMessage(data.error || 'Something went wrong. Please try again.', 'model');
-                isSending = false;
-                return;
+                addMessage(data.error || 'Could not generate a reply. Please try again in a moment.', 'model', true);
+            } else {
+                addMessage(data.reply, 'model');
+                history.push({ role: 'user', text: trimmed });
+                history.push({ role: 'model', text: data.reply });
             }
-
-            addMessage(data.reply, 'model');
-
-            history.push({ role: 'user', text: message });
-            history.push({ role: 'model', text: data.reply });
-
-        } catch (err) {
-            removeTypingIndicator();
-            addMessage('Could not reach the server. Please check your connection.', 'model');
+        } catch {
+            removeThinkingIndicator();
+            addMessage('Could not reach the server. Please check your connection and try again.', 'model', true);
+        } finally {
+            isSending = false;
+            if (submitBtn) submitBtn.disabled = false;
+            input?.focus();
         }
+    }
 
-        isSending = false;
+    form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (input) sendPrompt(input.value);
     });
-});
 
-// Dark mode toggle
-document.addEventListener('DOMContentLoaded', () => {
-    const toggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
-    const sunIcons = [document.getElementById('theme-icon-sun'), document.getElementById('theme-icon-sun-mobile')];
-    const moonIcons = [document.getElementById('theme-icon-moon'), document.getElementById('theme-icon-moon-mobile')];
-
-    function updateIcons() {
-        const isDark = document.documentElement.classList.contains('dark');
-        sunIcons.forEach(el => el?.classList.toggle('hidden', isDark));
-        moonIcons.forEach(el => el?.classList.toggle('hidden', !isDark));
-    }
-
-    function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        updateIcons();
-    }
-
-    toggles.forEach(btn => btn?.addEventListener('click', toggleTheme));
-    updateIcons();
+    document.querySelectorAll('[data-chat-prompt]').forEach((btn) => {
+        btn.addEventListener('click', () => sendPrompt(btn.dataset.chatPrompt || ''));
+    });
 });

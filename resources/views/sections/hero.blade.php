@@ -1,59 +1,115 @@
-<section id="home" class="pt-32 pb-16">
-    <div class="reveal mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 text-center sm:flex-row sm:text-left">
+<section id="home" class="scroll-mt-24">
+    {{-- 2-column editorial hero: portrait + intro --}}
+    <div class="flex flex-col gap-7 sm:flex-row sm:items-start sm:gap-9">
+        {{-- Square halftone-styled portrait; swaps photo between light & dark mode --}}
+        <div class="portrait-frame relative h-36 w-36 shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] sm:h-44 sm:w-44">
+            <img src="{{ asset('images/kenn.png') }}"
+                 alt="Portrait of Kenn Ignatius P. Apolinario"
+                 width="176"
+                 height="176"
+                 fetchpriority="high"
+                 decoding="async"
+                 class="portrait-halftone h-full w-full object-cover dark:hidden">
+            <img src="{{ asset('images/profile.png') }}"
+                 alt="Portrait of Kenn Ignatius P. Apolinario"
+                 width="176"
+                 height="176"
+                 fetchpriority="high"
+                 decoding="async"
+                 class="portrait-halftone hidden h-full w-full object-cover dark:block">
+        </div>
 
-        {{-- Profile photo --}}
-        <img src="{{ asset('images/kenn.png') }}"
-            alt="Kenn Ignatius P. Apolinario"
-            class="h-40 w-40 shrink-0 rounded-3xl object-cover shadow-md ring-1 ring-black/5 sm:h-44 sm:w-44 dark:ring-white/10">
-
-        <div>
-            {{-- Name + verified badge --}}
-            <h1 class="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-slate-900 sm:justify-start sm:text-3xl dark:text-white">
-                Kenn Ignatius P. Apolinario
-                <svg class="h-6 w-6 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" />
-                </svg>
+        <div class="min-w-0 flex-1">
+            <h1 class="font-pixel text-2xl leading-tight tracking-tight text-[var(--ink)] sm:text-[2.15rem]">
+                Kenn Apolinario
             </h1>
 
-            {{-- Location --}}
-            <p class="mt-2 flex items-center justify-center gap-2 text-sm text-slate-500 sm:justify-start dark:text-slate-400">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                </svg>
-                Sogod, Southern Leyte, Philippines
+            <p class="mt-2 font-mono text-xs text-[var(--ink-muted)]">
+                BSIT Programming Student · Sogod, Southern Leyte, Philippines
             </p>
 
-            {{-- Role --}}
-            <p class="mt-4 text-lg text-slate-800 dark:text-slate-200">BSIT Student / Aspiring Full Stack Web Developer</p>
+            <p class="mt-4 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+                I build
+                <span class="mx-0.5 inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--ink)]">full-stack web</span>
+                apps with React, Laravel, and PostgreSQL, alongside
+                <span class="mx-0.5 inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--ink)]">IoT &amp; ESP32</span>
+                hardware systems. I practice
+                <span class="mx-0.5 inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs font-medium text-[var(--ink)]">agentic engineering</span>
+                to ship reliable software faster, and I am actively seeking a Web or Software Development Internship (OJT).
+            </p>
 
-            {{-- Links --}}
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold sm:justify-start">
-
-                {{-- View Resume --}}
-                <a href="{{ asset('Kenn_Ignatius_Apolinario_Resume.pdf') }}" target="_blank" rel="noopener"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-slate-900 px-5 py-2.5 text-white transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg dark:border-white dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <line x1="10" y1="9" x2="8" y2="9"></line>
-                    </svg>
-                    View Resume
+            {{-- Monospace social links --}}
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
+                <a href="https://github.com/ignatiuskenn"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                    github
                 </a>
-
-                {{-- Send Email --}}
-                <a href="mailto:ignatiuskenn23@gmail.com"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-slate-600 dark:hover:bg-slate-800">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                    </svg>
-                    Send Email
+                <a href="https://www.linkedin.com/in/kenn-ignatius-apolinario-969527435/"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                    linkedin
                 </a>
-
+                <a href="https://www.instagram.com/sinigang_na_pakbet/"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                    instagram
+                </a>
+                <a href="https://www.facebook.com/kennignatius.apolinario.9"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                    facebook
+                </a>
+                <a href="{{ asset('Kenn_Ignatius_Apolinario_Resume.pdf') }}"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                    resume.pdf
+                </a>
             </div>
         </div>
     </div>
+
+    {{-- 2-row hairline-divided highlights & verified metrics strip --}}
+    <div class="mt-10 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+        <div class="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="px-4 py-3.5">
+                <p class="text-sm font-semibold text-[var(--ink)]">SLSU Tomas Oppus</p>
+                <p class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">BSIT · Class of 2027</p>
+            </div>
+            <div class="px-4 py-3.5">
+                <p class="text-sm font-semibold text-[var(--ink)]">Computer Society</p>
+                <p class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">ComSoc Member</p>
+            </div>
+            <div class="px-4 py-3.5">
+                <p class="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                    Web / SWE OJT
+                </p>
+                <p class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">Available for Internship</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 divide-x divide-[var(--border)] border-t border-[var(--border)] bg-[var(--bg)]">
+            <a href="#education" class="block px-4 py-3.5 transition-colors hover:bg-[var(--surface)]">
+                <p class="font-pixel text-base text-[var(--ink)] sm:text-lg">1.40</p>
+                <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">GWA · 2x Dean's List</p>
+            </a>
+            <a href="#projects" class="block px-4 py-3.5 transition-colors hover:bg-[var(--surface)]">
+                <p class="font-pixel text-base text-[var(--ink)] sm:text-lg">06</p>
+                <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Projects Built</p>
+            </a>
+            <a href="#certifications" class="block px-4 py-3.5 transition-colors hover:bg-[var(--surface)]">
+                <p class="font-pixel text-base text-[var(--ink)] sm:text-lg">06</p>
+                <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Coursera Certs</p>
+            </a>
+        </div>
+    </div>
+
+    {{-- Subtle halftone transition band --}}
+    <div aria-hidden="true" class="halftone-band mt-12 h-8 w-full"></div>
 </section>

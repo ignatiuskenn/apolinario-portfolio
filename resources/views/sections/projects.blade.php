@@ -1,73 +1,217 @@
 @php
-    $projects = [
+    $featuredProjects = [
         [
-            'title'   => 'Online Catering Ordering and Management System',
-            'link'    => 'https://drive.google.com/file/d/1k5PhFc0N3FWMMfsuv3Tpl04bdE6XcaSA/view?usp=sharing',
-            'video'   => null,
-            'points'  => [
-                'Built a web platform that automates order-taking, which local food caterers often handle manually through Messenger chat.',
-                'Implemented GCash payment: the admin uploads a GCash QR code and customers scan it at checkout.',
-                'Integrated email notifications for new/cancelled orders and order status updates.',
-                'Built an admin dashboard for managing orders, drivers, sales, and analytics.',
+            'title'    => 'ENVY: Athletic & Streetwear E-Commerce Store',
+            'category' => 'full-stack',
+            'period'   => 'Nov 2026',
+            'status'   => 'Shipped',
+            'summary'  => 'Full-stack e-commerce storefront and role-protected admin dashboard featuring an interactive 3D spatial garment rack.',
+            'points'   => [
+                'Built storefront and admin dashboard with React, Laravel REST APIs, PostgreSQL, Three.js, and GSAP.',
+                'Engineered transactional checkout with row-level database locking, live stock and price conflict detection, and order-item snapshots.',
             ],
-            'tags'    => ['Laravel', 'PHP', 'PostgreSQL', 'MySQL', 'HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'Git', 'Github'],
+            'tags'     => ['React', 'Laravel', 'PHP', 'PostgreSQL', 'Tailwind CSS', 'Three.js', 'GSAP'],
+            'repo'     => 'https://github.com/ignatiuskenn/ENVY',
         ],
         [
-            'title'   => 'Wi-Fi-Controlled Multi-Mode Robotic Car',
-            'link'    => 'https://ignatiuskenn.github.io/HIM-Controller/',
-            'video'   => 'https://drive.google.com/file/d/1RavFNfFxNHlWMRxUL4w6Xw7GQyZZ3TG5/view?usp=sharing',
-            'points'  => [
-                'Built a robotic car with a responsive robotic face and six operating modes: obstacle avoidance, target following, manual D-pad control, maze solving, edge detection, and voice command.',
-                'Integrated a different components like ultrasonic sensor, servo motor, L298N motor driver, BFD-1000 sensor, and OLED display into one robotic car',
-                'Developed a web-based control interface using Laravel for controlling and monitoring the car.',
-                'Used Laravel Reverb for real-time communication between the web app and the ESP32.',
+            'title'    => 'Online Catering Ordering & Management System',
+            'category' => 'full-stack',
+            'period'   => 'Jun - Jul 2026',
+            'status'   => 'Shipped',
+            'summary'  => 'Multi-role web platform (Customer, Admin, Driver) automating order-taking that local caterers previously managed manually in Messenger chat.',
+            'points'   => [
+                'Implemented GCash QR checkout and automated email notifications across order placement to delivery.',
+                'Built an admin dashboard to manage drivers, track 6-month sales trends, and export monthly reports to CSV.',
             ],
-            'tags'    => ['ESP32', 'Laravel', 'Laravel Reverb', 'C/Arduino'],
+            'tags'     => ['Laravel', 'PHP', 'PostgreSQL', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+            'repo'     => 'https://github.com/ignatiuskenn/ENVYCateringSystem',
+        ],
+    ];
+
+    $otherProjects = [
+        [
+            'title'    => 'Wi-Fi-Controlled Multi-Mode Robotic Car',
+            'category' => 'iot',
+            'period'   => 'Apr - May 2026',
+            'status'   => 'Hardware + Web',
+            'summary'  => 'ESP32 robotic car with a responsive OLED face and 6 operating modes (voice command, obstacle avoidance, target following, maze solving, edge detection, manual D-pad) controlled in real time over Laravel Reverb.',
+            'tags'     => ['ESP32', 'C/C++ (Arduino)', 'Laravel', 'Laravel Reverb'],
+            'repo'     => null,
+            'link'     => 'https://ignatiuskenn.github.io/HIM-Controller/',
+            'linkText' => 'Open controller',
+            'video'    => 'https://drive.google.com/file/d/1RavFNfFxNHlWMRxUL4w6Xw7GQyZZ3TG5/view?usp=sharing',
+        ],
+        [
+            'title'    => 'ATLAS: Attendance Tracking, Logging & Analytics System',
+            'category' => 'mobile',
+            'period'   => 'Aug 2026 - Present',
+            'status'   => 'Capstone',
+            'summary'  => 'Departmental mobile attendance system using Geofencing and Facial Recognition to replace manual paper sign-in sheets during school events. Contributed to app architecture, workflows, and validation logic.',
+            'tags'     => ['Flutter', 'Firebase', 'Cloud Functions'],
+            'repo'     => 'https://github.com/ignatiuskenn/Atlas',
+            'link'     => null,
+            'video'    => null,
+        ],
+        [
+            'title'    => 'Ollie: Local Food Delivery App',
+            'category' => 'mobile',
+            'period'   => 'Oct 2026 - Present',
+            'status'   => 'In Development',
+            'summary'  => 'Mobile food ordering and delivery app built to help local eateries (karenderyas) and food vendors sell meals online, handling store menus, customer orders, and delivery tracking.',
+            'tags'     => ['React Native (Expo)', 'NestJS', 'PostgreSQL', 'Prisma'],
+            'repo'     => 'https://github.com/ignatiuskenn/Ollie',
+            'link'     => null,
+            'video'    => null,
+        ],
+        [
+            'title'    => 'Personal Portfolio',
+            'category' => 'full-stack',
+            'period'   => 'Sept 2026',
+            'status'   => 'Live',
+            'summary'  => 'Responsive developer portfolio built with Laravel, Tailwind CSS, and an integrated Gemini Q&A assistant, containerized with Docker and deployed on Render.',
+            'tags'     => ['Laravel', 'Tailwind CSS', 'Docker', 'Render'],
+            'repo'     => 'https://github.com/ignatiuskenn/apolinario-portfolio',
+            'link'     => null,
+            'video'    => null,
         ],
     ];
 @endphp
 
-<x-card id="projects" title="Projects" class="reveal lg:col-span-3">
-    <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">Tap a project title to open it.</p>
+<section id="projects" class="reveal scroll-mt-24">
+    <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="font-pixel text-sm text-[var(--ink-muted)]">01 / projects</h2>
 
-    <div class="grid gap-6 md:grid-cols-2">
-        @foreach ($projects as $project)
-            <div class="rounded-lg border border-slate-200 p-5 transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg dark:border-slate-700 dark:hover:border-slate-600">
+        {{-- Interactive category filter --}}
+        <div role="group" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+            <button type="button" data-project-filter="all" aria-pressed="true"
+                    class="project-filter-btn min-h-[34px] rounded-md border border-[var(--ink)] bg-[var(--ink)] px-2.5 py-1 text-[var(--bg)] transition-colors">
+                All (6)
+            </button>
+            <button type="button" data-project-filter="full-stack" aria-pressed="false"
+                    class="project-filter-btn min-h-[34px] rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]">
+                Full-Stack
+            </button>
+            <button type="button" data-project-filter="mobile" aria-pressed="false"
+                    class="project-filter-btn min-h-[34px] rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]">
+                Mobile
+            </button>
+            <button type="button" data-project-filter="iot" aria-pressed="false"
+                    class="project-filter-btn min-h-[34px] rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]">
+                IoT
+            </button>
+        </div>
+    </div>
 
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <a href="{{ $project['link'] }}" target="_blank" rel="noopener"
-                       class="inline-flex items-start gap-1.5 text-base font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900 dark:text-white dark:decoration-slate-600 dark:hover:decoration-white">
+    {{-- Flagship 2-card editorial highlight --}}
+    <div class="mt-6 grid grid-cols-1 gap-4">
+        @foreach ($featuredProjects as $project)
+            <article data-project-card data-category="{{ $project['category'] }}"
+                     class="card-editorial rounded-xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-base font-semibold tracking-tight text-[var(--ink)]">
                         {{ $project['title'] }}
-                        <svg class="mt-1 h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H7.5A2.25 2.25 0 0 0 5.25 8.25v8.25A2.25 2.25 0 0 0 7.5 18.75h8.25A2.25 2.25 0 0 0 18 16.5v-3" />
-                        </svg>
-                    </a>
-
-                    @if ($project['video'])
-                        <a href="{{ $project['video'] }}" target="_blank" rel="noopener"
-                           class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition hover:text-slate-700 hover:decoration-slate-700 dark:text-slate-400 dark:decoration-slate-600 dark:hover:text-slate-200 dark:hover:decoration-slate-200">
-                            <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z" />
-                            </svg>
-                            Watch Video
-                        </a>
-                    @endif
+                    </h3>
+                    <span class="font-mono text-xs text-[var(--ink-muted)]">{{ $project['period'] }}</span>
                 </div>
 
-                <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600 marker:text-slate-400 dark:text-slate-300 dark:marker:text-slate-600">
+                <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {{ $project['summary'] }}
+                </p>
+
+                <ul class="mt-3.5 space-y-1.5 text-sm text-[var(--ink-secondary)]">
                     @foreach ($project['points'] as $point)
-                        <li>{{ $point }}</li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--ink-muted)]" aria-hidden="true"></span>
+                            <span>{{ $point }}</span>
+                        </li>
                     @endforeach
                 </ul>
 
-                <div class="mt-4 flex flex-wrap gap-2">
-                    @foreach ($project['tags'] as $tag)
-                        <span class="rounded-md bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
-                            {{ $tag }}
-                        </span>
-                    @endforeach
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                    <div class="flex flex-wrap gap-1.5">
+                        @foreach ($project['tags'] as $tag)
+                            <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                                {{ $tag }}
+                            </span>
+                        @endforeach
+                    </div>
+
+                    @if ($project['repo'])
+                        <a href="{{ $project['repo'] }}"
+                           target="_blank"
+                           rel="noopener"
+                           class="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)]">
+                            <svg class="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.26 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56C20.71 21.39 24 17.08 24 12c0-6.35-5.15-11.5-12-11.5Z"/>
+                            </svg>
+                            <span>View repository</span>
+                        </a>
+                    @endif
                 </div>
-            </div>
+            </article>
         @endforeach
     </div>
-</x-card>
+
+    {{-- Compact hairline-divided index for remaining projects --}}
+    <div class="mt-4 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+        @foreach ($otherProjects as $project)
+            <article data-project-card data-category="{{ $project['category'] }}"
+                     class="py-5 transition-colors">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <h3 class="text-[15px] font-semibold text-[var(--ink)]">{{ $project['title'] }}</h3>
+                        <span class="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                            {{ $project['status'] }}
+                        </span>
+                    </div>
+                    <span class="font-mono text-xs text-[var(--ink-muted)]">{{ $project['period'] }}</span>
+                </div>
+
+                <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {{ $project['summary'] }}
+                </p>
+
+                <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-1.5">
+                        @foreach ($project['tags'] as $tag)
+                            <span class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                                {{ $tag }}
+                            </span>
+                        @endforeach
+                    </div>
+
+                    @if ($project['repo'])
+                        <a href="{{ $project['repo'] }}"
+                           target="_blank"
+                           rel="noopener"
+                           class="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)]">
+                            <svg class="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.26 5.69.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56C20.71 21.39 24 17.08 24 12c0-6.35-5.15-11.5-12-11.5Z"/>
+                            </svg>
+                            <span>View repository</span>
+                        </a>
+                    @elseif ($project['link'] || $project['video'])
+                        <div class="flex items-center gap-4 font-mono text-xs">
+                            @if ($project['link'])
+                                <a href="{{ $project['link'] }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="text-[var(--ink)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]">
+                                    {{ $project['linkText'] }}
+                                </a>
+                            @endif
+                            @if ($project['video'])
+                                <a href="{{ $project['video'] }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="text-[var(--ink-muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]">
+                                    Watch video
+                                </a>
+                            @endif
+                        </div>
+                    @endif
+                </div>
+            </article>
+        @endforeach
+    </div>
+</section>

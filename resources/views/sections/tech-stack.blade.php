@@ -1,26 +1,44 @@
 @php
-    $techStack = [
-        'Frontend' => ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React',],
-        'Backend / Frameworks' => ['PHP', 'C (Arduino)', 'MySQL', 'PostgreSQL', 'Laravel', 'Node.js', 'Next.js', ],
-        'Version Control / Software Tools' => ['Git', 'GitHub', 'VS Code', 'Arduino IDE', 'Docker', 'Infinity Free', 'Render', 'Vercel', ],
-        'AI Tools' => ['Claude', 'ChatGPT', 'Gemini'],
+    $stackGroups = [
+        [
+            'label'    => 'Languages & Frameworks',
+            'dashed'   => false,
+            'items'    => ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React', 'Next.js', 'PHP', 'Laravel', 'Laravel Reverb', 'C/C++ (Arduino)', 'SQL'],
+        ],
+        [
+            'label'    => 'Databases & Tools',
+            'dashed'   => false,
+            'items'    => ['PostgreSQL', 'MySQL', 'phpMyAdmin', 'Docker', 'Git', 'GitHub', 'Node.js (npm)', 'Arduino IDE', 'VS Code', 'Antigravity IDE'],
+        ],
+        [
+            'label'    => 'AI & Agentic Dev',
+            'dashed'   => false,
+            'items'    => ['Antigravity', 'OpenCode', 'Obsidian', 'Claude', 'Gemini', 'ChatGPT'],
+        ],
+        [
+            'label'    => 'Currently Exploring',
+            'dashed'   => true,
+            'items'    => ['React Native (Expo)', 'NestJS', 'Prisma ORM'],
+        ],
     ];
 @endphp
 
-<x-card id="skills" title="Tech Stack" class="reveal lg:col-span-2">
-    <div class="space-y-6">
-        @foreach ($techStack as $category => $items)
-            <div>
-                <h3 class="mb-3 text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">{{ $category }}</h3>
+<section id="stack" class="reveal scroll-mt-24">
+    <h2 class="font-pixel text-sm text-[var(--ink-muted)]">03 / stack</h2>
+
+    <div class="mt-5 space-y-5">
+        @foreach ($stackGroups as $group)
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-[175px_1fr] sm:items-start">
+                <h3 class="pt-1 font-mono text-xs text-[var(--ink-muted)]">{{ $group['label'] }}</h3>
 
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($items as $item)
-                        <span class="rounded-md bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
-                            {{ $item }}
+                    @foreach ($group['items'] as $skill)
+                        <span class="rounded-lg border px-2.5 py-1 font-mono text-xs {{ $group['dashed'] ? 'border-dashed border-[var(--border-strong)] bg-transparent text-[var(--ink-muted)]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)]' }}">
+                            {{ $skill }}
                         </span>
                     @endforeach
                 </div>
             </div>
         @endforeach
     </div>
-</x-card>
+</section>

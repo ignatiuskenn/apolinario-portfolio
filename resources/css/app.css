@@ -7,11 +7,139 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-pixel: 'Silkscreen', ui-monospace, monospace;
 }
 
+:root {
+    --bg: #ffffff;
+    --surface: #f8f9fb;
+    --surface-elevated: #ffffff;
+    --ink: #09090b;
+    --ink-secondary: #27272a;
+    --ink-muted: #52525b;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --halftone: rgba(9, 9, 11, 0.2);
+    --halftone-soft: rgba(9, 9, 11, 0.11);
+    --ring-focus: #09090b;
+}
 
-@keyframes scroll {
+html.dark {
+    --bg: #0c0c0f;
+    --surface: #141418;
+    --surface-elevated: #18181d;
+    --ink: #f4f4f5;
+    --ink-secondary: #d4d4d8;
+    --ink-muted: #a1a1aa;
+    --border: #27272a;
+    --border-strong: #3f3f46;
+    --halftone: rgba(244, 244, 245, 0.22);
+    --halftone-soft: rgba(244, 244, 245, 0.11);
+    --ring-focus: #f4f4f5;
+}
+
+@layer base {
+    html {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--ink);
+        overflow-x: clip;
+    }
+
+    ::selection {
+        background-color: var(--ink);
+        color: var(--bg);
+    }
+
+    /* R-39: Pointer cursor affordance on all enabled interactive elements */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    /* R-32: High-contrast focus ring in both light and dark modes */
+    :focus-visible {
+        outline: 2px solid var(--ring-focus);
+        outline-offset: 2px;
+    }
+}
+
+/* Smooth theme crossfade when toggled */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+    transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease !important;
+}
+
+/* Print-inspired halftone dot matrix texture (R-07: brand identity motif) */
+.halftone-corner {
+    background-image: radial-gradient(var(--halftone) 1.15px, transparent 1.15px);
+    background-size: 7px 7px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 85% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+}
+
+.halftone-band {
+    background-image: radial-gradient(var(--halftone-soft) 1.1px, transparent 1.1px);
+    background-size: 8px 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 50%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 50%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* Tactile card elevation used selectively for certifications & flagship project */
+.card-editorial {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 22px -16px rgba(10, 10, 10, 0.28);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+html.dark .card-editorial {
+    box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.65);
+}
+
+.card-editorial:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 28px -16px rgba(10, 10, 10, 0.35);
+}
+
+/* Portrait hover polish (full natural color on first paint) */
+.portrait-halftone {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover .portrait-halftone {
+    transform: scale(1.03);
+}
+
+/* Marquee animation for gallery */
+@keyframes marqueeScroll {
     from {
         transform: translateX(0);
     }
@@ -20,44 +148,41 @@
     }
 }
 
-.reveal {
-    opacity: 0;
-    transform: translateY(16px);
+.gallery-track {
+    animation: marqueeScroll 55s linear infinite;
 }
 
-.reveal.reveal-visible {
-    animation: revealIn 0.6s ease-out forwards;
+.gallery-track.is-paused,
+.gallery-viewport:hover .gallery-track {
+    animation-play-state: paused;
 }
 
-@keyframes revealIn {
-    to {
+/* Purposeful scroll reveal (MOTION 2) */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.reveal-visible {
         opacity: 1;
         transform: translateY(0);
     }
-}   
-
-.chat-reveal-icon {
-    opacity: 0;
-    transform: translateY(16px) scale(0.8);
 }
 
-.chat-reveal-icon.reveal-visible {
-    animation: revealIn 0.5s ease-out forwards;
-}
-
-.chat-reveal-nudge {
-    opacity: 0;
-    transform-origin: right center;
-    transform: translateX(24px) scale(0.5);
-}
-
-.chat-reveal-nudge.reveal-visible {
-    animation: nudgeIn 0.45s ease-out forwards;
-}
-
-@keyframes nudgeIn {
-    to {
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: none;
+    }
+
+    .gallery-track {
+        animation: none;
+    }
+
+    .card-editorial:hover {
+        transform: none;
     }
 }

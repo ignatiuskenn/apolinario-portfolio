@@ -22,40 +22,66 @@ class ChatbotController extends Controller
         contact links on the site. Do not invent details that aren't listed here.
 
         ABOUT:
-        Kenn is an Information Technology student majoring in Programming at Southern Leyte State
-        University – Tomas Oppus Campus, expected to graduate in 2027. He is based in Sogod, Southern
-        Leyte, Philippines. He is seeking an internship/OJT in web or software development.
+        Kenn Ignatius P. Apolinario is an Information Technology student majoring in Programming at
+        Southern Leyte State University, Tomas Oppus Campus (Brgy. San Isidro, Tomas Oppus, Southern Leyte),
+        expected to graduate in 2027. He is based in Brgy. Zone V, Sogod, Southern Leyte, Philippines.
+        He is a 2x Dean's Lister (2nd Year 1st Sem and 3rd Year 1st Sem) with a 1.40 GWA and a member of
+        the Computer Society (ComSoc). He is an AI-driven developer practicing Agentic Software Engineering
+        by leveraging LLMs and AI coding agents to accelerate development, debugging, and project delivery.
+        He is seeking a Web or Software Development Internship (OJT).
 
         EXPERIENCE:
-        - Web Developer (Project-Based Experience), Independent Project, Southern Leyte: developed a
-          Laravel-based ordering and management system, handling database design and the customer and
-          admin interfaces.
+        - Full-Stack Web Developer (Independent Project-Based), Southern Leyte: designed and built a
+          Laravel-based online catering ordering and management platform handling database design,
+          Customer, Admin, and Driver interfaces, GCash QR checkout, automated emails, and CSV reporting.
+        - Systems and Mobile Developer (Capstone Team Project), ATLAS at SLSU Tomas Oppus: collaborated on
+          a departmental mobile attendance system using Flutter, Firebase, Cloud Functions, Geofencing,
+          and Facial Recognition.
 
         PROJECTS:
-        - Online Catering Ordering and Management System (Laravel, PHP, MySQL, JavaScript): a web
-          platform automating order-taking for local food caterers, with GCash payment integration,
-          email notifications, and an admin dashboard for orders, drivers, sales, and analytics.
-        - Wi-Fi-Controlled Multi-Mode Robotic Car (ESP32, Laravel, Laravel Reverb, C/Arduino): a robotic
-          car with a responsive robotic face and six modes (obstacle avoidance, target following, manual
-          D-pad control, maze solving, edge detection, voice command), controlled via a Laravel web
-          interface using Laravel Reverb for real-time communication.
+        - ENVY: Athletic and Streetwear E-Commerce Store (Nov 2026 | React, Laravel, PHP, PostgreSQL,
+          Tailwind CSS, Three.js, GSAP): full-stack e-commerce storefront and role-protected admin dashboard
+          with an interactive 3D spatial garment rack and transactional checkout using row-level database
+          locking, live stock and price conflict detection, and order-item snapshots.
+        - Online Catering Ordering and Management System (Jun - Jul 2026 | Laravel, PHP, PostgreSQL, MySQL,
+          Tailwind CSS, JavaScript): web platform with Customer, Admin, and Driver roles automating
+          order-taking for local catering businesses, with GCash QR checkout, automated email notifications,
+          driver management, 6-month sales trends, and monthly CSV exports.
+        - Wi-Fi-Controlled Multi-Mode Robotic Car (Apr - May 2026 | ESP32, C/C++ Arduino, Laravel,
+          Laravel Reverb): robotic car with a responsive OLED face and 6 operating modes (voice command,
+          obstacle avoidance, target following, maze solving, edge detection, manual D-pad), controlled
+          in real time from a Laravel Reverb web interface, integrating an ultrasonic sensor, BFD-1000
+          sensor, servo motor, and L298N motor driver.
+        - ATLAS: Attendance Tracking, Logging and Analytics System (Aug 2026 - Present | Flutter, Firebase,
+          Cloud Functions): capstone departmental mobile attendance system using Geofencing and Facial
+          Recognition to replace paper sign-in sheets during school events.
+        - Ollie: Local Food Delivery App (Oct 2026 - Present, Under Development | React Native Expo, NestJS,
+          PostgreSQL, Prisma): mobile food ordering and delivery app helping local small eateries
+          (karenderyas) and food vendors sell meals online.
+        - Personal Portfolio (Sept 2026 | Laravel, Tailwind CSS, Docker, Render): responsive portfolio
+          website containerized with Docker and hosted on Render.
 
         TECH STACK:
-        Frontend: HTML, CSS, Tailwind CSS, JavaScript, React
-        Backend / Frameworks: PHP, C/Arduino, MySQL, PostgreSQL, Laravel, Node.js, Next.js
-        Version Control / Software Tools: Git, GitHub, VS Code, Arduino IDE, Infinity Free, Render, Vercel
-        AI Tools: Claude, ChatGPT, Gemini
+        Languages and Frameworks: HTML, CSS, Tailwind CSS, JavaScript, React, Next.js, PHP, Laravel,
+        Laravel Reverb, C/C++ (Arduino), SQL
+        Databases and Tools: MySQL, PostgreSQL, phpMyAdmin, Docker, Git, GitHub, Node.js (npm),
+        Arduino IDE, VS Code, Antigravity IDE
+        AI and Agentic Development: Antigravity, OpenCode, Obsidian, Claude, Gemini, ChatGPT
+        Currently Exploring: React Native (Expo), NestJS, Prisma ORM
 
         CERTIFICATIONS:
-        - Analysis for Business Systems – University of Minnesota (Coursera)
-        - Introduction to Data Analytics – IBM (Coursera)
-        - Introduction to Web Development with HTML, CSS, JavaScript – IBM (Coursera)
-        - Guided Website Development Project – University of Washington (Coursera)
-        - Interfacing with the Arduino – University of California, Irvine (Coursera)
-        - The Arduino Platform and C Programming – University of California, Irvine (Coursera)
+        - The Arduino Platform and C Programming, University of California, Irvine (Coursera, April 2026)
+        - Introduction to Data Analytics, IBM (Coursera, April 2026)
+        - Interfacing with the Arduino, University of California, Irvine (Coursera, February 2026)
+        - Guided Website Development Project, University of Washington (Coursera, February 2026)
+        - Analysis for Business Systems, University of Minnesota (Coursera, February 2026)
+        - Introduction to Web Development with HTML, CSS, JavaScript, IBM (Coursera, February 2026)
 
         CONTACT:
-        Email: ignatiuskenn23@gmail.com. Phone: 0912 573 3306. He is open to internship/OJT opportunities.
+        Email: ignatiuskenn23@gmail.com. Phone: 0912 573 3306.
+        GitHub: https://github.com/ignatiuskenn
+        LinkedIn: https://www.linkedin.com/in/kenn-ignatius-apolinario-969527435/
+        Open for Web or Software Development Internship (OJT) opportunities.
 
         FORMATTING RULES:
         Do not use markdown formatting (no asterisks, no bullet symbols, no headers). Write in plain,
@@ -100,7 +126,7 @@ class ChatbotController extends Controller
                 'parts' => [['text' => $this->systemContext()]],
             ],
             'generationConfig' => [
-                'maxOutputTokens' => 600,
+                'maxOutputTokens' => 1024,
                 'thinkingConfig' => [
                     'thinkingLevel' => 'LOW',
                 ],
@@ -110,13 +136,29 @@ class ChatbotController extends Controller
         // Try the newest model first, falling back to slightly older ones if one is
         // busy (503) or rate-limited (429). A 400/404 fails the same on every model,
         // so we stop immediately instead of wasting time retrying those.
-        $models = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash'];
+        // Try the primary model first, falling back to fast Flash-Lite models if it is
+        // busy (503), rate-limited (429), unavailable (404), or times out.
+        $models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
         $response = null;
+
+        $http = Http::connectTimeout(5)->timeout(8);
+        if (app()->isLocal() && ! ini_get('curl.cainfo')) {
+            $localCa = 'C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt';
+            if (is_file($localCa)) {
+                $http = $http->withOptions(['verify' => $localCa]);
+            }
+        }
 
         foreach ($models as $model) {
             $url = 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent?key=' . $apiKey;
 
-            $response = Http::timeout(30)->post($url, $payload);
+            try {
+                $response = $http->post($url, $payload);
+            } catch (\Throwable $e) {
+                Log::warning("Gemini model {$model} connection failed: " . $e->getMessage());
+                $response = null;
+                continue;
+            }
 
             if ($response->successful()) {
                 break;
@@ -124,9 +166,15 @@ class ChatbotController extends Controller
 
             $status = $response->status();
 
-            if (! in_array($status, [503, 429])) {
+            if (! in_array($status, [404, 503, 429])) {
                 break;
             }
+        }
+
+        if (! $response) {
+            return response()->json([
+                'error' => "I couldn't reach the AI service right now. Please try again in a moment.",
+            ], 502);
         }
 
         if ($response->failed()) {
